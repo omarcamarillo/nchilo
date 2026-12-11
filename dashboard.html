@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novedades Chilo - Saldos y Segunda | Panel</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#f8fafc" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css" />
+  <link rel="stylesheet" href="./assets/css/global.css" />
+  <link rel="stylesheet" href="./assets/css/dashboard.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="top-bar">
+      <div class="brand-header">
+        <img src="./assets/images/logo-nc.png" alt="NC" class="brand-logo-sm" />
+        <div>
+          <div class="brand-name" id="businessNameBadge">Novedades Chilo - Saldos y Segunda</div>
+          <div class="brand-sub">Saldos y Segunda</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btnLogout" class="icon-btn danger"><span class="material-symbols-rounded icon-sm">logout</span> Salir</button>
+      </div>
+    </header>
+
+    <div class="status-strip">
+      <span class="conn-indicator">
+        <span class="conn-dot" id="connDot"></span>
+        <span id="connStatusLabel">Conectando...</span>
+      </span>
+      <span id="userSessionLabel" class="font-num"></span>
+    </div>
+
+    <main>
+      <!-- 1. ESTADÍSTICAS DEL NEGOCIO -->
+      <section id="tab-estadisticas">
+        <div class="section-bar">
+          <h2 class="section-heading" style="display:inline-flex; align-items:center; gap:8px;"><span class="material-symbols-rounded icon-md" style="color:var(--blue-deep);">monitoring</span> Estadísticas del negocio</h2>
+          <span class="badge badge-blue font-num" style="display:inline-flex; align-items:center; gap:5px;"><span class="material-symbols-rounded icon-sm">calendar_today</span> <span id="statFechaHoy"></span></span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card tone-red gsap-stat">
+            <div class="stat-card-top"><div class="stat-label">Créditos por cobrar</div><span class="stat-icon-box" style="color:var(--red-deep);"><span class="material-symbols-rounded icon-md">account_balance_wallet</span></span></div>
+            <div class="stat-value font-num" id="statSaldoCreditos">$0.00</div>
+            <div class="stat-sub"><span id="statClientes" class="font-num">0</span> clientes registrados</div>
+          </div>
+          <div class="stat-card tone-blue gsap-stat">
+            <div class="stat-card-top"><div class="stat-label">Apartados por cobrar</div><span class="stat-icon-box" style="color:var(--blue-deep);"><span class="material-symbols-rounded icon-md">inventory_2</span></span></div>
+            <div class="stat-value font-num" id="statSaldoApartados">$0.00</div>
+            <div class="stat-sub"><span id="statApartadosActivos" class="font-num">0</span> apartados activos</div>
+          </div>
+          <div class="stat-card tone-green gsap-stat">
+            <div class="stat-card-top"><div class="stat-label">Cartera total activa</div><span class="stat-icon-box" style="color:var(--green-deep);"><span class="material-symbols-rounded icon-md">payments</span></span></div>
+            <div class="stat-value font-num" id="statCarteraTotal">$0.00</div>
+            <div class="stat-sub">Créditos + Apartados</div>
+          </div>
+          <div class="stat-card tone-gray gsap-stat">
+            <div class="stat-card-top"><div class="stat-label">Cuentas liquidadas</div><span class="stat-icon-box" style="color:var(--ink-secondary);"><span class="material-symbols-rounded icon-md">check_circle</span></span></div>
+            <div class="stat-value font-num" id="statLiquidadas">0</div>
+            <div class="stat-sub">Créditos y apartados pagados</div>
+          </div>
+        </div>
+
+                <div class="breakdown-panel gsap-stat">
+          <div class="section-bar" style="margin-bottom: 10px;">
+            <div class="breakdown-title" style="margin-bottom: 0; display:inline-flex; align-items:center; gap:8px;">
+              <span class="material-symbols-rounded icon-md" style="color:var(--blue-deep);">grid_view</span>
+              Historial general (Apartados y Créditos)
+            </div>
+            <span class="badge badge-gray font-num" id="histTotalCount">0 registros</span>
+          </div>
+
+          <div class="history-toolbar">
+            <div class="search-box-inner">
+              <span class="material-symbols-rounded search-icon icon-md">search</span>
+              <input type="text" id="searchHistorial" class="search-input search-input-with-icon" placeholder="Buscar en todo el historial por cliente, folio, concepto o artículo..." />
+            </div>
+            <div class="history-controls-right">
+              <div class="filter-group" id="histTipoFilters">
+                <button type="button" class="filter-chip active" data-hist-tipo="todos">Todos</button>
+                <button type="button" class="filter-chip" data-hist-tipo="apartado">Apartados</button>
+                <button type="button" class="filter-chip" data-hist-tipo="credito">Créditos</button>
+              </div>
+              <select id="sortHistorial" class="sort-select" aria-label="Ordenar historial">
+                <option value="recientes">Orden: Más recientes</option>
+                <option value="antiguos">Orden: Más antiguos</option>
+                <option value="saldo_desc">Orden: Mayor saldo</option>
+                <option value="nombre_asc">Orden: Cliente (A–Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="gridHistorialGeneral" class="history-grid">
+            <div class="empty-state">Cargando historial general...</div>
+          </div>
+        </div>
+
+
+
+
+      </section>
+
+      <!-- 2. CRÉDITOS -->
+      <section id="tab-creditos" class="hidden">
+        <div class="search-wrap">
+          <div class="search-box-inner">
+            <span class="material-symbols-rounded search-icon icon-md">search</span>
+            <input type="text" id="searchCreditos" class="search-input search-input-with-icon" placeholder="Buscar crédito por cliente, teléfono o concepto..." />
+          </div>
+        </div>
+        <div class="section-bar">
+          <h2 class="section-heading" style="display:inline-flex; align-items:center; gap:8px;"><span class="material-symbols-rounded icon-md" style="color:var(--red-deep);">credit_card</span> Créditos</h2>
+          <div class="filter-group">
+            <button type="button" class="filter-chip active" data-cred-filter="todos">Todos</button>
+            <button type="button" class="filter-chip" data-cred-filter="pendientes">Con saldo</button>
+          </div>
+        </div>
+        <div id="listCreditos" class="cards-list">
+          <div class="empty-state">Cargando créditos...</div>
+        </div>
+      </section>
+
+      <!-- 3. APARTADOS -->
+      <section id="tab-apartados" class="hidden">
+        <div class="search-wrap">
+          <div class="search-box-inner">
+            <span class="material-symbols-rounded search-icon icon-md">search</span>
+            <input type="text" id="searchApartados" class="search-input search-input-with-icon" placeholder="Buscar apartado por cliente, folio o artículo..." />
+          </div>
+        </div>
+        <div class="section-bar">
+          <h2 class="section-heading" style="display:inline-flex; align-items:center; gap:8px;"><span class="material-symbols-rounded icon-md" style="color:var(--blue-deep);">shopping_bag</span> Apartados</h2>
+          <div class="filter-group">
+            <button type="button" class="filter-chip active" data-ap-filter="todos">Todos</button>
+            <button type="button" class="filter-chip" data-ap-filter="activos">Activos</button>
+          </div>
+        </div>
+        <div id="listApartados" class="cards-list">
+          <div class="empty-state">Cargando apartados...</div>
+        </div>
+      </section>
+
+      <!-- 4. EXPEDIENTE DEL CLIENTE CON ACORDEÓN POR FECHA (<ul>) -->
+      <section id="tab-expediente" class="hidden">
+        <div class="section-bar">
+          <button type="button" class="btn btn-outline btn-sm" id="btnVolverExpediente"><span class="material-symbols-rounded icon-sm">arrow_back</span> Volver</button>
+          <span class="badge badge-blue" id="expTipoBadge">EXPEDIENTE</span>
+        </div>
+
+        <div id="expCabecera" class="client-hero-box"></div>
+
+        <div id="expAcciones" class="client-action-grid"></div>
+
+        <div class="section-bar">
+          <h2 class="section-heading" style="display:inline-flex; align-items:center; gap:8px;"><span class="material-symbols-rounded icon-md" style="color:var(--blue-deep);">history</span> Movimientos por fecha</h2>
+          <span style="font-size:0.76rem; color:var(--ink-muted);">Toca cada fecha para abrir/cerrar</span>
+        </div>
+
+        <div id="expAcordeonDias">
+          <div class="empty-state">Cargando expediente...</div>
+        </div>
+      </section>
+
+      <!-- 5. SECCIÓN DE CONFIGURACIÓN (TICKET Y PERFIL / NEGOCIO) -->
+      <section id="tab-configuracion" class="hidden">
+        <div class="section-bar">
+          <h2 class="section-heading" style="display:inline-flex; align-items:center; gap:8px;">
+            <span class="material-symbols-rounded icon-md" style="color:var(--blue-deep);">settings</span>
+            Configuración del negocio y ticket
+          </h2>
+          <span class="badge badge-blue font-num" id="cfgSessionBadge">Sesión activa</span>
+        </div>
+
+        <div class="config-sections-grid">
+          <div class="breakdown-panel">
+            <div class="breakdown-title" style="display:inline-flex; align-items:center; gap:8px;">
+              <span class="material-symbols-rounded icon-md" style="color:var(--blue-deep);">storefront</span>
+              Perfil y datos del negocio
+            </div>
+            <form id="formPerfilSeccion">
+              <div class="modal-info-banner blue">
+                <strong>Correo en sesión:</strong> <span id="secPerfilEmail" class="font-num">--</span>
+              </div>
+              <div class="form-group">
+                <label for="secPerfilNegocio">Nombre del negocio *</label>
+                <input type="text" id="secPerfilNegocio" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="secPerfilEncargado">Encargado / Propietario</label>
+                <input type="text" id="secPerfilEncargado" class="form-control" placeholder="Ej. Chilo" />
+              </div>
+              <div class="form-group">
+                <label for="secPerfilTelefono">Teléfono / WhatsApp</label>
+                <input type="tel" id="secPerfilTelefono" class="form-control font-num" placeholder="Ej. 6131234567" />
+              </div>
+              <div class="form-group">
+                <label for="secPerfilDireccion">Dirección</label>
+                <input type="text" id="secPerfilDireccion" class="form-control" placeholder="Calle, colonia y ciudad" />
+              </div>
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="submit" class="btn btn-blue">Guardar perfil</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="breakdown-panel">
+            <div class="breakdown-title" style="display:inline-flex; align-items:center; gap:8px;">
+              <span class="material-symbols-rounded icon-md" style="color:var(--green-deep);">receipt_long</span>
+              Configuración de ticket (58mm)
+            </div>
+            <form id="formTicketSeccion">
+              <div class="form-group">
+                <label for="secCfgNombre">Nombre en ticket *</label>
+                <input type="text" id="secCfgNombre" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="secCfgDireccion">Dirección en ticket</label>
+                <input type="text" id="secCfgDireccion" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="secCfgTelefono">Teléfono / WhatsApp en ticket</label>
+                <input type="text" id="secCfgTelefono" class="form-control font-num" />
+              </div>
+              <div class="form-group">
+                <label for="secCfgPie">Mensaje al pie del ticket</label>
+                <input type="text" id="secCfgPie" class="form-control" />
+              </div>
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="submit" class="btn btn-green">Guardar ticket</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Menú principal">
+      <button type="button" class="nav-btn active" data-tab="estadisticas" title="Estadísticas" aria-label="Estadísticas">
+        <span class="material-symbols-rounded nav-icon">bar_chart</span>
+        <span class="nav-label">Estadísticas</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="creditos" title="Créditos" aria-label="Créditos">
+        <span class="material-symbols-rounded nav-icon">credit_card</span>
+        <span class="nav-label">Créditos</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="apartados" title="Apartados" aria-label="Apartados">
+        <span class="material-symbols-rounded nav-icon">inventory_2</span>
+        <span class="nav-label">Apartados</span>
+      </button>
+      <button type="button" class="nav-btn primary-action" id="btnPrimaryNew" title="Nuevo registro" aria-label="Nuevo registro">
+        <span class="material-symbols-rounded nav-icon">add_circle</span>
+        <span class="nav-label">Nuevo</span>
+      </button>
+      <button type="button" class="nav-btn icon-only" data-tab="configuracion" id="btnNavAjustes" title="Configuración" aria-label="Configuración">
+        <span class="material-symbols-rounded nav-icon">settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: NUEVO CRÉDITO -->
+  <div id="modalNuevoCredito" class="modal-backdrop hidden">
+    <div class="modal gsap-modal-card">
+      <div class="modal-header">
+        <h3>Nuevo Crédito</h3>
+        <button type="button" class="modal-close" data-close="modalNuevoCredito">&times;</button>
+      </div>
+      <form id="formNuevoCredito">
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Nombre del cliente *</label>
+            <input type="text" id="credNombre" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" id="credTelefono" class="form-control font-num" placeholder="Ej. 6121234567" />
+          </div>
+          <div class="items-builder">
+            <div class="items-builder-header">
+              <span class="items-builder-title">Artículos que se llevó (opcional)</span>
+              <span class="badge badge-blue font-num" id="ncItemsCount">0 art.</span>
+            </div>
+            <div class="items-builder-grid">
+              <div class="form-group field-prod-name">
+                <label for="ncProdNombre">Producto</label>
+                <input type="text" id="ncProdNombre" class="form-control" placeholder="Ej. Blusa" />
+              </div>
+              <div class="form-group">
+                <label for="ncProdPrecio">Precio ($)</label>
+                <input type="number" id="ncProdPrecio" class="form-control font-num" step="0.01" min="0.01" placeholder="0.00" />
+              </div>
+              <div class="form-group">
+                <label for="ncProdCant">Cant.</label>
+                <input type="number" id="ncProdCant" class="form-control font-num" step="1" min="1" value="1" />
+              </div>
+              <button type="button" id="btnAddNcItem" class="btn btn-blue btn-sm btn-add-prod" title="Agregar artículo">
+                <span class="material-symbols-rounded icon-sm">add</span> Agregar
+              </button>
+            </div>
+            <div id="ncItemsList" class="added-items-list"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Monto inicial ($) *</label>
+            <input type="number" id="credMontoInicial" class="form-control font-num" step="0.01" min="1" required />
+          </div>
+          <div class="form-group">
+            <label>Artículo / Concepto *</label>
+            <input type="text" id="credConcepto" class="form-control" placeholder="Ej. Saldo de mercancía" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="modalNuevoCredito">Cancelar</button>
+          <button type="submit" id="btnSubmitNuevoCredito" class="btn btn-blue">Guardar e imprimir</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MOVIMIENTO EN CRÉDITO -->
+  <div id="modalMovimientoCredito" class="modal-backdrop hidden">
+    <div class="modal gsap-modal-card">
+      <div class="modal-header">
+        <h3 id="movCreditoTitulo">Movimiento de Crédito</h3>
+        <button type="button" class="modal-close" data-close="modalMovimientoCredito">&times;</button>
+      </div>
+      <form id="formMovimientoCredito">
+        <div class="modal-body">
+          <input type="hidden" id="movClienteId" />
+          <input type="hidden" id="movTipo" />
+          <div class="modal-info-banner" id="movClienteInfo"></div>
+
+          <div class="items-builder" id="movItemsBuilder">
+            <div class="items-builder-header">
+              <span class="items-builder-title">Artículos que se llevó (opcional)</span>
+              <span class="badge badge-blue font-num" id="movItemsCount">0 art.</span>
+            </div>
+            <div class="items-builder-grid">
+              <div class="form-group field-prod-name">
+                <label for="movProdNombre">Producto</label>
+                <input type="text" id="movProdNombre" class="form-control" placeholder="Ej. Short" />
+              </div>
+              <div class="form-group">
+                <label for="movProdPrecio">Precio ($)</label>
+                <input type="number" id="movProdPrecio" class="form-control font-num" step="0.01" min="0.01" placeholder="0.00" />
+              </div>
+              <div class="form-group">
+                <label for="movProdCant">Cant.</label>
+                <input type="number" id="movProdCant" class="form-control font-num" step="1" min="1" value="1" />
+              </div>
+              <button type="button" id="btnAddMovItem" class="btn btn-blue btn-sm btn-add-prod" title="Agregar artículo">
+                <span class="material-symbols-rounded icon-sm">add</span> Agregar
+              </button>
+            </div>
+            <div id="movItemsList" class="added-items-list"></div>
+          </div>
+
+          <div class="form-group">
+            <label id="movMontoLabel">Monto ($)</label>
+            <input type="number" id="movMonto" class="form-control font-num" step="0.01" min="0.01" required />
+          </div>
+          <div class="form-group">
+            <label>Concepto / Nota</label>
+            <input type="text" id="movConcepto" class="form-control" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="modalMovimientoCredito">Cancelar</button>
+          <button type="submit" class="btn btn-blue">Confirmar e imprimir</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NUEVO APARTADO -->
+  <div id="modalNuevoApartado" class="modal-backdrop hidden">
+    <div class="modal gsap-modal-card">
+      <div class="modal-header">
+        <h3>Nuevo Apartado</h3>
+        <button type="button" class="modal-close" data-close="modalNuevoApartado">&times;</button>
+      </div>
+      <form id="formNuevoApartado">
+        <div class="modal-body">
+          <div class="modal-info-banner blue">
+            Plazo automático: <strong>menos de $1,000 = 15 días</strong> · <strong>$1,000 o más = 30 días</strong>.
+          </div>
+          <div class="form-group">
+            <label>Nombre del cliente *</label>
+            <input type="text" id="apCliente" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" id="apTelefono" class="form-control font-num" />
+          </div>
+          <div class="items-builder">
+            <div class="items-builder-header">
+              <span class="items-builder-title">Artículos apartados (opcional)</span>
+              <span class="badge badge-blue font-num" id="apItemsCount">0 art.</span>
+            </div>
+            <div class="items-builder-grid">
+              <div class="form-group field-prod-name">
+                <label for="apProdNombre">Producto</label>
+                <input type="text" id="apProdNombre" class="form-control" placeholder="Ej. Vestido" />
+              </div>
+              <div class="form-group">
+                <label for="apProdPrecio">Precio ($)</label>
+                <input type="number" id="apProdPrecio" class="form-control font-num" step="0.01" min="0.01" placeholder="0.00" />
+              </div>
+              <div class="form-group">
+                <label for="apProdCant">Cant.</label>
+                <input type="number" id="apProdCant" class="form-control font-num" step="1" min="1" value="1" />
+              </div>
+              <button type="button" id="btnAddApItem" class="btn btn-blue btn-sm btn-add-prod" title="Agregar artículo">
+                <span class="material-symbols-rounded icon-sm">add</span> Agregar
+              </button>
+            </div>
+            <div id="apItemsList" class="added-items-list"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Artículo apartado *</label>
+            <input type="text" id="apArticulo" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Precio total ($) *</label>
+            <input type="number" id="apTotal" class="form-control font-num" step="0.01" min="1" required />
+          </div>
+          <div class="form-group">
+            <label>Anticipo inicial ($) *</label>
+            <input type="number" id="apAnticipo" class="form-control font-num" step="0.01" min="1" required />
+          </div>
+          <div id="apPlazoPreview" class="modal-info-banner green">
+            Plazo: <strong>--</strong>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="modalNuevoApartado">Cancelar</button>
+          <button type="submit" id="btnSubmitNuevoApartado" class="btn btn-green">Guardar e imprimir</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ABONO / LIQUIDACIÓN DE APARTADO -->
+  <div id="modalAbonoApartado" class="modal-backdrop hidden">
+    <div class="modal gsap-modal-card">
+      <div class="modal-header">
+        <h3 id="abonoApartadoTitulo">Abonar Apartado</h3>
+        <button type="button" class="modal-close" data-close="modalAbonoApartado">&times;</button>
+      </div>
+      <form id="formAbonoApartado">
+        <div class="modal-body">
+          <input type="hidden" id="apId" />
+          <input type="hidden" id="apTipoMov" />
+          <div class="modal-info-banner" id="apDetalleInfo"></div>
+
+          <div class="form-group">
+            <label>Monto recibido ($) *</label>
+            <input type="number" id="apMontoAbono" class="form-control font-num" step="0.01" min="0.01" required />
+          </div>
+          <div class="form-group">
+            <label>Nota</label>
+            <input type="text" id="apNotaAbono" class="form-control" value="Abono a apartado" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="modalAbonoApartado">Cancelar</button>
+          <button type="submit" class="btn btn-green">Confirmar e imprimir</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TICKET -->
+  <div id="modalTicket" class="modal-backdrop hidden">
+    <div class="modal gsap-modal-card">
+      <div class="modal-header">
+        <h3>Comprobante / Ticket</h3>
+        <button type="button" class="modal-close" data-close="modalTicket">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="ticketModalPreview"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close="modalTicket">Cerrar</button>
+        <button type="button" id="btnReimprimirTicket" class="btn btn-blue">Reimprimir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIGURACIÓN TICKET -->
+  <div id="modalConfig" class="modal-backdrop hidden">
+    <div class="modal gsap-modal-card">
+      <div class="modal-header">
+        <h3>Datos del Ticket</h3>
+        <button type="button" class="modal-close" data-close="modalConfig">&times;</button>
+      </div>
+      <form id="formConfig">
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Nombre del negocio</label>
+            <input type="text" id="cfgNombre" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Dirección</label>
+            <input type="text" id="cfgDireccion" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>Teléfono / WhatsApp</label>
+            <input type="text" id="cfgTelefono" class="form-control font-num" />
+          </div>
+          <div class="form-group">
+            <label>Mensaje al pie</label>
+            <input type="text" id="cfgPie" class="form-control" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="modalConfig">Cancelar</button>
+          <button type="submit" class="btn btn-blue">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+    <!-- MODAL: PERFIL / NEGOCIO -->
+  <div id="modalPerfilNegocio" class="modal-backdrop hidden">
+    <div class="modal gsap-modal-card">
+      <div class="modal-header">
+        <h3>Perfil y Negocio</h3>
+        <button type="button" class="modal-close" data-close="modalPerfilNegocio">&times;</button>
+      </div>
+      <form id="formPerfilNegocio">
+        <div class="modal-body">
+          <div class="modal-info-banner blue">
+            <strong>Sesión activa:</strong> <span id="perfilEmailLabel" class="font-num">--</span>
+          </div>
+          <div class="form-group">
+            <label for="perfilNegocioNombre">Nombre del negocio *</label>
+            <input type="text" id="perfilNegocioNombre" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="perfilEncargado">Encargado / Propietario</label>
+            <input type="text" id="perfilEncargado" class="form-control" placeholder="Ej. Chilo" />
+          </div>
+          <div class="form-group">
+            <label for="perfilTelefono">Teléfono / WhatsApp del negocio</label>
+            <input type="tel" id="perfilTelefono" class="form-control font-num" placeholder="Ej. 6131234567" />
+          </div>
+          <div class="form-group">
+            <label for="perfilDireccion">Dirección</label>
+            <input type="text" id="perfilDireccion" class="form-control" placeholder="Calle, colonia y ciudad" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="modalPerfilNegocio">Cancelar</button>
+          <button type="submit" class="btn btn-blue">Guardar perfil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+    <div id="ticket-print-area"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.min.js"></script>
+  <script src="./assets/js/pwa.js"></script>
+  <script type="module" src="./assets/js/auth.js"></script>
+  <script type="module" src="./assets/js/dashboard.js"></script>
+</body>
+</html>

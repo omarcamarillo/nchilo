@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novedades Chilo - Saldos y Segunda | Acceso</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#f8fafc" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css" />
+  <link rel="stylesheet" href="./assets/css/global.css" />
+  <link rel="stylesheet" href="./assets/css/login.css" />
+</head>
+<body>
+  <div class="app-container">
+    <div class="auth-wrapper">
+      <div class="auth-hero">
+        <img src="./assets/images/logo-nc.png" alt="Logo Novedades Chilo - Saldos y Segunda" class="auth-logo-img gsap-hero" />
+        <h1 class="gsap-hero">Novedades Chilo</h1>
+        <p class="gsap-hero">Saldos y Segunda</p>
+      </div>
+
+      <div class="auth-body">
+        <div class="auth-switcher gsap-form">
+          <button type="button" id="tabLoginBtn" class="switch-btn active">Iniciar sesión</button>
+          <button type="button" id="tabRegisterBtn" class="switch-btn">Crear cuenta</button>
+        </div>
+
+        <div id="authAlert" class="error-alert hidden"></div>
+
+        <form id="loginForm" class="gsap-form">
+          <div class="form-group">
+            <label for="loginEmail">Correo electrónico</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="tu@correo.com" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Contraseña</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required autocomplete="current-password" />
+          </div>
+          <button type="submit" id="btnLogin" class="btn btn-blue btn-block" style="margin-top: 10px;">
+            Iniciar sesión
+          </button>
+          <p class="auth-switch-footer">
+            ¿Primera vez aquí? <a href="#" id="linkToRegister">Crear cuenta</a>
+          </p>
+        </form>
+
+        <form id="registerForm" class="hidden">
+          <div class="form-group">
+            <label for="regNombre">Nombre del encargado *</label>
+            <input type="text" id="regNombre" class="form-control" placeholder="Ej. Chilo" required />
+          </div>
+          <div class="form-group">
+            <label for="regNegocio">Nombre en ticket</label>
+            <input type="text" id="regNegocio" class="form-control" value="Novedades Chilo - Saldos y Segunda" />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Correo electrónico *</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="admin@novedadeschilo.com" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Contraseña (mín. 6 caracteres) *</label>
+            <input type="password" id="regPassword" class="form-control" placeholder="••••••••" minlength="6" required autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label for="regConfirmPassword">Confirmar contraseña *</label>
+            <input type="password" id="regConfirmPassword" class="form-control" placeholder="••••••••" minlength="6" required autocomplete="new-password" />
+          </div>
+          <button type="submit" id="btnRegister" class="btn btn-green btn-block" style="margin-top: 10px;">
+            Crear cuenta
+          </button>
+          <p class="auth-switch-footer">
+            ¿Ya tienes cuenta? <a href="#" id="linkToLogin">Iniciar sesión</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.min.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.gsap) {
+        gsap.from(".gsap-hero", {
+          y: 12,
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.06,
+          ease: "power2.out"
+        });
+        gsap.from(".gsap-form", {
+          y: 10,
+          opacity: 0,
+          duration: 0.4,
+          delay: 0.1,
+          ease: "power2.out"
+        });
+      }
+    });
+  </script>
+  <script src="./assets/js/pwa.js"></script>
+  <script type="module" src="./assets/js/auth.js"></script>
+</body>
+</html>

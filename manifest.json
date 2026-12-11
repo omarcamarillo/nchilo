@@ -1,0 +1,22 @@
+{
+  "name": "Novedades Chilo - Saldos y Segunda",
+  "short_name": "Novedades Chilo",
+  "description": "Dashboard minimalista con Basecoat UI, carrito dinámico de artículos en créditos y apartados y ticket térmico de 58mm.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f8fafc",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

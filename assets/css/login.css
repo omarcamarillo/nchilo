@@ -1,0 +1,107 @@
+.auth-wrapper {
+  width: 100%;
+  max-width: 440px;
+  margin: 40px auto;
+  background: var(--surface);
+  border-radius: 24px;
+  border: 1px solid var(--line-soft);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.auth-hero {
+  background: var(--surface);
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: center;
+}
+
+.auth-logo-img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin: 0 auto 12px;
+  display: block;
+  border: 1px solid var(--line-soft);
+}
+
+.auth-hero h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.auth-hero p {
+  font-size: 0.72rem;
+  color: var(--blue-deep);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.auth-body {
+  padding: 22px 24px 26px;
+}
+
+.auth-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface-gray);
+  padding: 4px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.switch-btn {
+  padding: 8px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.switch-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.error-alert {
+  background: var(--surface-red);
+  color: var(--red-deep);
+  border: 1px solid var(--red-soft);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.success-alert {
+  background: var(--surface-green);
+  color: var(--green-deep);
+  border: 1px solid var(--green-soft);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.auth-switch-footer {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.auth-switch-footer a {
+  color: var(--blue-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
