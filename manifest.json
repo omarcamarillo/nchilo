@@ -1,22 +1,27 @@
 {
+  "id": "./",
   "name": "Novedades Chilo - Saldos y Segunda",
   "short_name": "Novedades Chilo",
-  "description": "Dashboard minimalista con Basecoat UI, carrito dinámico de artículos en créditos y apartados y ticket térmico de 58mm.",
+  "description": "Aplicación PWA para gestión de créditos, apartados, historial y tickets térmicos de 58mm.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#f8fafc",
+  "background_color": "#f8fafc",
+  "theme_color": "#0369a1",
   "orientation": "any",
+  "lang": "es-MX",
   "icons": [
     {
       "src": "./assets/icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "./assets/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

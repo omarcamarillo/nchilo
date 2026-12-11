@@ -1,5 +1,5 @@
 .top-bar {
-  background: var(--surface);
+  background: transparent;
   border-bottom: 1px solid var(--line-soft);
   padding: 14px 4px;
   margin-bottom: 10px;
@@ -826,43 +826,30 @@ main {
   font-size: 22px;
 }
 
-
-/* Sin márgenes laterales en la página */
-html,
-body,
-.app-container,
-main,
-section,
-.top-bar,
-.status-strip,
-.stats-grid,
-.breakdown-panel,
-.search-wrap,
-.section-bar,
-.cards-list,
-.history-grid,
-.config-sections-grid,
-.client-hero-box,
-.client-action-grid,
-#expAcordeonDias {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  max-width: 100% !important;
+/* Margen lateral limpio y equilibrado en la página */
+.app-container {
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
-.app-container,
-main {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  width: 100% !important;
+@media (max-width: 640px) {
+  .app-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
 }
 
 .bottom-nav {
-  left: 0 !important;
-  right: 0 !important;
-  transform: none !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  border-radius: 0 !important;
-  bottom: 0 !important;
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 100%;
+  border-radius: 999px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  padding: 6px 8px calc(6px + var(--safe-bottom));
+  z-index: 95;
 }

@@ -332,6 +332,9 @@ function construirHTMLTicket(data) {
 
   return `
     <div class="ticket-box">
+      <div class="ticket-center" style="margin-bottom:4px;">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect x='6' y='6' width='108' height='108' rx='26' fill='%230369a1'/><rect x='14' y='14' width='92' height='92' rx='20' fill='none' stroke='%23bae6fd' stroke-width='2.5'/><path d='M24 76V34l24 42V34' fill='none' stroke='%23ffffff' stroke-width='8.5' stroke-linecap='round' stroke-linejoin='round'/><path d='M94 38a24 24 0 1 0 0 34' fill='none' stroke='%23fef08a' stroke-width='8.5' stroke-linecap='round'/><text x='60' y='96' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='800' letter-spacing='2' fill='%23e0f2fe'>CHILO</text></svg>" alt="Logo Novedades Chilo" style="width:38px; height:38px; object-fit:contain; display:inline-block; border-radius:8px;" />
+      </div>
       <div class="ticket-center ticket-bold" style="font-size:11.5px;">${cfg.nombre}</div>
       <div class="ticket-center" style="font-size:9.5px;">SALDOS Y SEGUNDA</div>
       <div class="ticket-center">${cfg.direccion}</div>
